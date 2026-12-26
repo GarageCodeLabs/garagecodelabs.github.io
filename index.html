@@ -413,8 +413,31 @@
     @media (max-width: 600px) {
       .hero { padding: 56px 0 44px; }
       .nav-links { gap: 14px; font-size: 0.86rem; }
-    }
+    }  .spacevault-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .spacevault-gallery figure {
+    margin: 0;
+    background: #12141a;
+    border: 1px solid #262b36;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .spacevault-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .spacevault-gallery figcaption {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    color: #d6dae3;
+  }
   </style>
+  
 </head>
 <body>
   <header>
@@ -486,7 +509,14 @@
             </a>
           </div>
         </article>
-
+        <div class="spacevault-gallery" aria-label="SpaceVault screenshots">
+          <figure><img src="/spacevault-media/library.png" alt="SpaceVault library" loading="lazy"><figcaption>Library</figcaption></figure>
+          <figure><img src="/spacevault-media/player-logo.png" alt="SpaceVault player" loading="lazy"><figcaption>Player</figcaption></figure>
+          <figure><img src="/spacevault-media/accounts.png" alt="SpaceVault accounts" loading="lazy"><figcaption>Accounts</figcaption></figure>
+          <figure><img src="/spacevault-media/settings.png" alt="SpaceVault settings" loading="lazy"><figcaption>Settings</figcaption></figure>
+          <figure><img src="/spacevault-media/appearance.png" alt="SpaceVault appearance" loading="lazy"><figcaption>Appearance</figcaption></figure>
+          <figure><img src="/spacevault-media/backups.png" alt="SpaceVault backups" loading="lazy"><figcaption>Backups</figcaption></figure>
+        </div>
         <!-- Room for Future Projects -->
         <article class="card card-placeholder">
           <div class="card-top">
