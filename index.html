@@ -183,9 +183,17 @@
     }
 
     /* Section chrome */
+        .hero,
+    .section,
+    #workbench,
+    #support {
+      scroll-margin-top: 78px;
+    }
+
     .section {
       padding: 28px 0 40px;
     }
+
 
     .section-label {
       font-family: var(--mono);
@@ -366,22 +374,24 @@
       justify-content: center;
     }
 
-    .stage-frame {
+      .stage-frame {
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
-      background: #0b0e14;
+      background: var(--panel);
       cursor: zoom-in;
+      padding: 8px;
     }
 
     .stage-frame img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: 440px;
+      max-height: 520px;
       object-fit: contain;
-      background: #0b0e14;
+      border-radius: 6px;
     }
+
 
     .stage-meta {
       display: flex;
