@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GarageCodeLabs — Open-Source, Self-Hosted Tools</title>
   <meta name="description" content="Independent, self-hosted open-source software built by GarageCodeLabs. Featuring SpaceVault." />
+
+  <!-- Matching icon for browser tabs, bookmarks & link previews -->
+  <link rel="icon" type="image/png" href="https://github.com/GarageCodeLabs.png" />
+  <link rel="apple-touch-icon" href="https://github.com/GarageCodeLabs.png" />
+  <meta property="og:title" content="GarageCodeLabs — Open-Source, Self-Hosted Tools" />
+  <meta property="og:description" content="Independent, self-hosted open-source software built by GarageCodeLabs. Featuring SpaceVault." />
+  <meta property="og:image" content="https://github.com/GarageCodeLabs.png" />
+
   <style>
     :root {
       --bg: #0b0e14;
@@ -71,16 +79,13 @@
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      display: grid;
-      place-items: center;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: #0b0e14;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: block;
     }
 
     .nav-links {
@@ -415,7 +420,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#">
-        <span class="brand-mark">&lt;/&gt;</span>
+        <img class="brand-mark" src="https://github.com/GarageCodeLabs.png" alt="GarageCodeLabs logo" />
         <span>GarageCodeLabs</span>
       </a>
       <nav class="nav-links">
