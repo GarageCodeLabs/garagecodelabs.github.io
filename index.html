@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GarageCodeLabs — Open-Source, Self-Hosted Tools</title>
+  <meta name="description" content="Independent, self-hosted open-source software built by GarageCodeLabs. Featuring SpaceVault." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-hover: #171e2c;
+      --border: #232c3d;
+      --text: #e6edf3;
+      --muted: #93a1b5;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --btc: #f7931a;
+      --coffee: #ffdd00;
+      --success: #34d399;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 450px at 50% -10%, var(--accent-glow), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      background: rgba(11, 14, 20, 0.82);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #0b0e14;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 22px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 740px;
+      margin: 0 auto 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: #36455e;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #07121c;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: #67d0fc;
+      border-color: transparent;
+    }
+
+    /* Sections */
+    section { padding: 36px 0 56px; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Project Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: #354663;
+      transform: translateY(-2px);
+    }
+
+    .card-featured {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.06), var(--surface) 45%);
+    }
+
+    .card-placeholder {
+      border-style: dashed;
+      background: rgba(18, 23, 34, 0.55);
+      justify-content: center;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      white-space: nowrap;
+    }
+
+    .badge-muted {
+      background: rgba(147, 161, 181, 0.1);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .feature-list li::before {
+      content: "→";
+      color: var(--accent);
+      margin-right: 8px;
+      font-weight: 700;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #0d121c;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    /* Support Section */
+    .support-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .support-card {
+      background: #0d121c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .support-title {
+      font-weight: 600;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-coffee {
+      background: var(--coffee);
+      color: #111;
+      border-color: transparent;
+    }
+
+    .btn-coffee:hover {
+      background: #ffe64d;
+      border-color: transparent;
+    }
+
+    .btc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .btc-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid rgba(247, 147, 26, 0.45);
+      background: rgba(247, 147, 26, 0.14);
+      color: var(--btc);
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover { background: rgba(247, 147, 26, 0.24); }
+    .copy-btn.copied {
+      border-color: rgba(52, 211, 153, 0.5);
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--success);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 56px 0 44px; }
+      .nav-links { gap: 14px; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span>GarageCodeLabs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#support">Support</a>
+        <a href="https://github.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Open Source • Self-Hosted • Built Independently
+      </div>
+      <h1>Practical software you actually own and run yourself.</h1>
+      <p>
+        GarageCodeLabs builds focused, self-hosted tools with no subscriptions,
+        no tracking, and no cloud lock-in.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#projects">Explore Projects</a>
+        <a class="btn" href="https://github.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">
+          View GitHub Profile ↗
+        </a>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <span class="section-sub">Free &amp; open-source releases</span>
+      </div>
+
+      <div class="grid">
+        <!-- Flagship Project: SpaceVault -->
+        <article class="card card-featured">
+          <div class="card-top">
+            <h3>SpaceVault</h3>
+            <span class="badge">AGPL-3.0</span>
+          </div>
+          <p>
+            A self-hosted X Spaces live audio recorder and AI summarizer. Capture live
+            conversations directly to your own server, jump to key speakers, and generate
+            clean summaries automatically.
+          </p>
+          <ul class="feature-list">
+            <li>Automated live X Spaces recording &amp; local archiving</li>
+            <li>AI-powered summaries &amp; quick speaker navigation</li>
+            <li>Dockerized setup built for private VPS or home servers</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Express</span>
+            <span class="tag">Docker</span>
+            <span class="tag">twspace-crawler</span>
+            <span class="tag">ffmpeg</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/GarageCodeLabs/SpaceVault" target="_blank" rel="noopener noreferrer">
+              View on GitHub ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- Room for Future Projects -->
+        <article class="card card-placeholder">
+          <div class="card-top">
+            <h3>More Tools in the Garage</h3>
+            <span class="badge badge-muted">In Progress</span>
+          </div>
+          <p>
+            New self-hosted utilities, automation tools, and open-source experiments
+            are currently being built and tested. Star or follow on GitHub to catch
+            future releases first.
+          </p>
+          <div class="card-actions">
+            <a class="btn" href="https://github.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">
+              Follow @GarageCodeLabs ↗
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="section-head">
+        <h2>Support the Lab</h2>
+        <span class="section-sub">Optional tips help keep projects free &amp; maintained</span>
+      </div>
+
+      <div class="support-box">
+        <div class="support-grid">
+          <div class="support-card">
+            <div class="support-title">☕ Buy Me a Coffee</div>
+            <p class="section-sub">Support ongoing open-source development with a quick one-time coffee.</p>
+            <div>
+              <a class="btn btn-coffee" href="https://buymeacoffee.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">
+                buymeacoffee.com/GarageCodeLabs ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="support-card">
+            <div class="support-title">₿ Bitcoin (On-Chain)</div>
+            <p class="section-sub">Direct peer-to-peer support to the GarageCodeLabs on-chain address.</p>
+            <div class="btc-row">
+              <code class="btc-addr" id="btc-address">bc1qnsy3efz2wdjmt9kls2z6smvlpn8y3d7s8hkp4a</code>
+              <button class="copy-btn" id="copy-btc" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 GarageCodeLabs — Built for the open web.</span>
+      <span>
+        <a href="https://github.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">GitHub</a>
+        &nbsp;•&nbsp;
+        <a href="https://github.com/GarageCodeLabs/SpaceVault" target="_blank" rel="noopener noreferrer">SpaceVault</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById("copy-btc");
+    const btcAddr = document.getElementById("btc-address").textContent.trim();
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btcAddr);
+        copyBtn.textContent = "Copied!";
+        copyBtn.classList.add("copied");
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+          copyBtn.classList.remove("copied");
+        }, 2000);
+      } catch {
+        copyBtn.textContent = "Select & Copy";
+      }
+    });
+  </script>
+</body>
+</html>
