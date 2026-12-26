@@ -553,6 +553,57 @@
       .wb-body { grid-template-columns: 1fr; }
       .wb-info { border-right: none; border-bottom: 1px solid var(--border); }
       .nav-links { gap: 12px; font-size: 0.78rem; }
+    }    /* Mobile portrait overflow fix */
+    html,
+    body {
+      overflow-x: clip;
+    }
+
+    .workbench,
+    .wb-body,
+    .wb-info,
+    .wb-preview,
+    .stage,
+    .stage-frame {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .tab-bar {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-width: 640px) {
+      .container.nav {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+      }
+
+      .section-label {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .wb-info,
+      .wb-preview {
+        padding: 18px 14px;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
