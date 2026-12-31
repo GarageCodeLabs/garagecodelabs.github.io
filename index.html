@@ -183,8 +183,9 @@
     }
 
     /* Section chrome */
-        .hero,
+    .hero,
     .section,
+    #demo,
     #workbench,
     #support {
       scroll-margin-top: 78px;
@@ -193,7 +194,6 @@
     .section {
       padding: 28px 0 40px;
     }
-
 
     .section-label {
       font-family: var(--mono);
@@ -258,6 +258,26 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       background: rgba(56, 189, 248, 0.12);
       color: var(--accent);
+    }
+
+    /* Promo video stage */
+    .demo-stage {
+      background: #06090e;
+      padding: 16px;
+    }
+
+    .demo-frame {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #070a0f;
+    }
+
+    .demo-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #070a0f;
     }
 
     .wb-body {
@@ -374,7 +394,7 @@
       justify-content: center;
     }
 
-      .stage-frame {
+    .stage-frame {
       border: 1px solid var(--border);
       border-radius: 8px;
       overflow: hidden;
@@ -391,7 +411,6 @@
       object-fit: contain;
       border-radius: 6px;
     }
-
 
     .stage-meta {
       display: flex;
@@ -553,7 +572,9 @@
       .wb-body { grid-template-columns: 1fr; }
       .wb-info { border-right: none; border-bottom: 1px solid var(--border); }
       .nav-links { gap: 12px; font-size: 0.78rem; }
-    }    /* Mobile portrait overflow fix */
+    }
+
+    /* Mobile portrait overflow fix */
     html,
     body {
       overflow-x: clip;
@@ -564,7 +585,9 @@
     .wb-info,
     .wb-preview,
     .stage,
-    .stage-frame {
+    .stage-frame,
+    .demo-stage,
+    .demo-frame {
       min-width: 0;
       max-width: 100%;
     }
@@ -596,7 +619,8 @@
       }
 
       .wb-info,
-      .wb-preview {
+      .wb-preview,
+      .demo-stage {
         padding: 18px 14px;
       }
 
@@ -615,6 +639,7 @@
         <span>garagecodelabs</span>
       </a>
       <nav class="nav-links">
+        <a href="#demo">/demo</a>
         <a href="#workbench">/spacevault</a>
         <a href="#support">/support</a>
         <a href="https://github.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">github ↗</a>
@@ -635,7 +660,34 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#workbench">Inspect SpaceVault</a>
+        <a class="btn" href="#demo">Watch Demo</a>
         <a class="btn" href="https://github.com/GarageCodeLabs" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="section-label">
+        <span>// Product Demo</span>
+        <span>SpaceVault • iOS 18 Dynamic Glass</span>
+      </div>
+
+      <div class="workbench">
+        <div class="wb-topbar">
+          <div class="wb-title">
+            <span class="wb-dots"><span></span><span></span><span></span></span>
+            <span>SpaceVault — Promo Walkthrough</span>
+          </div>
+          <span class="badge">HD Video</span>
+        </div>
+
+        <div class="demo-stage">
+          <div class="demo-frame">
+            <video controls playsinline preload="metadata" poster="/spacevault-media/player-logo.png">
+              <source src="/spacevault-media/SpaceVault%20video%20version%202.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
       </div>
     </section>
 
